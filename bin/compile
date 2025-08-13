@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# fail hard
+set -o pipefail
+# fail harder
+set -eu
+# move hidden files too, just in case
+shopt -s dotglob
+
+bp_dir=$(cd "$(dirname "$0")"; cd ..; pwd)
+
+echo 'trap "echo oh dear" ERR' > "${bp_dir}/export"
+echo 'trap "echo oh nice" EXIT' > "${bp_dir}/export"

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+echo "User Trap" >&2
+exit 0
