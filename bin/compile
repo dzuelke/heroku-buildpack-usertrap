@@ -9,5 +9,9 @@ shopt -s dotglob
 
 bp_dir=$(cd "$(dirname "$0")"; cd ..; pwd)
 
-echo 'trap "echo oh dear" ERR' > "${bp_dir}/export"
-echo 'trap "echo oh nice" EXIT' > "${bp_dir}/export"
+cat > "${bp_dir}/export" <<-'EOF'
+
+	trap 'echo "hello from the ERR trap, last command status: $?"' ERR
+	trap 'echo "hello from the EXIT trap, last command status: $?"' EXIT
+
+EOF
